@@ -62,6 +62,18 @@ phy descriptor publish
 
 Publishes the compiled schema to the Phystack platform so that the Console can render configuration forms and devices can validate payloads.
 
+### Property validation policy
+
+`package.json` carries a top-level `validation` field that sets how the platform treats this descriptor's schema when checking twin properties:
+
+| Value | Meaning |
+|-------|---------|
+| `advisory` (default) | Properties are validated against the schema; mismatches are logged but never rejected. Safe for existing/iterating peripherals. |
+| `off` | No validation. |
+| `strict` | Reserved for future opt-in enforcement (rejects non-conforming properties). Do not set until your peripheral is known-conforming. |
+
+New descriptors are born `advisory`. Leave it as-is unless you have a specific reason to change it.
+
 ## Project Structure
 
 ```
