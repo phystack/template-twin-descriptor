@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Twin descriptor template.",
   "license": "MIT",
+  "validation": "advisory",
   "type": "module",
   "private": true,
   "engines": {
