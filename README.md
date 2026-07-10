@@ -1,114 +1,64 @@
 # template-twin-descriptor
 
-Starter template for Phystack twin descriptors. Used by `@phystack/cli` to scaffold a new twin descriptor project.
+Starter template for PhyStack twin descriptors — the typed, versioned
+contracts peripherals derive their shape from. Scaffolded by the PhyStack
+CLI (`phy descriptor init`) or usable directly.
 
-## Overview
+## What a descriptor defines
 
-A twin descriptor defines the schema for a digital twin on the Phystack platform -- its actions, events, desired properties, and reported properties. This template provides a working example that developers can customize after scaffolding. The TypeScript schema is compiled to JSON Schema at build time and published to the platform via the Phystack CLI.
+`src/schema.ts` exports one interface with four facets:
 
-## Tech Stack
+- **actions** — commands other apps can invoke on the twin (request-response)
+- **events** — notifications the twin broadcasts to subscribers
+- **desiredProperties** — configuration, editable on the twin's Console page
+- **reportedProperties** — current state, reported by the owning app
 
-| Layer | Technology |
-|-------|------------|
-| Language | TypeScript 5 |
-| Runtime | Node.js 20+ |
-| Schema compiler | `@phygrid/ts-schema` |
-| CLI | `@phygrid/cli` (`phy`) |
-| Package manager | Yarn 1.x |
+At build time the TypeScript schema compiles to JSON Schema
+(`build/<version>/schema.json` + `meta-schema.json`), which the platform
+uses for Console forms, typed messaging, and descriptor validation.
 
-## Prerequisites
-
-- Node.js 20+
-- Yarn
-- Phystack CLI (`phy`) installed globally or via npx
-
-## Getting Started
+## Getting started
 
 ```bash
-# Scaffold a new twin descriptor (via CLI)
-phy descriptor create my-descriptor
+# Scaffold (via the PhyStack CLI)
+phy descriptor init my-descriptor
 
-# Or work directly from the template
-cd repos/template-twin-descriptor
-yarn install
-yarn build
+# Or work directly from this template
+bun install
+bun run build
 ```
 
-## Usage
-
-### Scaffolding with the CLI
+## Flow
 
 ```bash
-phy descriptor create <name>
-```
+# 1. Edit src/schema.ts — define actions, events, desired and reported properties
+# 2. Build: compiles the schema to build/<version>/
+bun run build
 
-The CLI copies this template into a new directory, updates `package.json` with the descriptor name, and installs dependencies. From there you edit `src/schema.ts` to define your twin's contract.
-
-### Building
-
-```bash
-yarn build
-```
-
-This compiles `src/schema.ts` into JSON Schema and writes the output to `build/<version>/`.
-
-### Publishing
-
-```bash
-yarn pub
-# or equivalently
+# 3. Publish to your tenant (creates the descriptor on first publish,
+#    adds a version afterwards)
 phy descriptor publish
+
+# 4. Iterate: bump "version" in package.json, rebuild, publish again
 ```
 
-Publishes the compiled schema to the Phystack platform so that the Console can render configuration forms and devices can validate payloads.
+## Rules worth knowing
 
-### Property validation policy
+- The descriptor id becomes `<tenant-slug>/<name>` — publish from the right tenant
+  (`phy config use-context …`, `phy tenant set …`).
+- **Versions are immutable** and must increase monotonically (semver). You can
+  never republish an existing version — bump and publish again.
+- **Visibility is fixed at create time** (`own`, `child-tenants` or `public`,
+  from the `visibility` field below or `phy descriptor publish --visibility`).
+  There is no update route — choose deliberately.
+- `validation` sets the platform's descriptor-conformance policy for twins
+  pinned to this descriptor (`advisory` logs mismatches without rejecting).
 
-`package.json` carries a top-level `validation` field that sets how the platform treats this descriptor's schema when checking twin properties:
+## package.json fields the registry reads
 
-| Value | Meaning |
+| Field | Meaning |
 |-------|---------|
-| `advisory` (default) | Properties are validated against the schema; mismatches are logged but never rejected. Safe for existing/iterating peripherals. |
-| `off` | No validation. |
-| `strict` | Reserved for future opt-in enforcement (rejects non-conforming properties). Do not set until your peripheral is known-conforming. |
-
-New descriptors are born `advisory`. Leave it as-is unless you have a specific reason to change it.
-
-## Project Structure
-
-```
-src/
-  schema.ts       # Twin descriptor schema (actions, events, properties)
-build/            # Compiled JSON Schema output (gitignored)
-package.json
-tsconfig.json
-```
-
-## Schema Reference
-
-The `Schema` interface in `src/schema.ts` has four top-level sections:
-
-| Section | Purpose |
-|---------|---------|
-| `actions` | RPC-style methods the twin exposes (params and return types) |
-| `events` | Events the twin can emit (payload types) |
-| `desiredProperties` | Configuration set from the Console (renders as a form) |
-| `reportedProperties` | Read-only state reported by the device |
-
-TypeScript annotations on `desiredProperties` control Console form rendering:
-
-| Annotation | Effect |
-|------------|--------|
-| `@title` | Field label in the Console |
-| `@default` | Pre-filled default value |
-| `@widget color` | Color picker |
-| `@widget css` | CSS editor |
-| `@widget textarea` | Multi-line text input |
-| `@widget javascript` | JavaScript editor |
-| `@ui mediaPicker` | Media asset picker |
-| `@ui queuePicker` | Queue selector |
-| `@ui spacePicker` | Space selector (with optional filter types) |
-
-## Related Documentation
-
-- [Twin descriptor schema guide](https://docs.phystack.com/twin-descriptors) (platform docs)
+| `name` | Descriptor name (kebab-case); id becomes `<tenant-slug>/<name>` |
+| `version` | The version `phy descriptor publish` publishes |
+| `visibility` | Tenant visibility at create time (`own` default) |
+| `validation` | Conformance policy (`advisory` default) |

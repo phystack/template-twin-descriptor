@@ -1,21 +1,21 @@
 {
   "name": "phystack-template-twin-descriptor",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Twin descriptor template.",
   "license": "MIT",
-  "validation": "advisory",
-  "type": "module",
   "private": true,
+  "type": "module",
+  "visibility": "own",
+  "validation": "advisory",
   "engines": {
     "node": ">=24.0.0"
   },
   "scripts": {
-    "schema": "cross-env-shell \"shx mkdir -p build/$npm_package_version && npx ts-schema src/schema.ts build/$npm_package_version\"",
-    "build": "yarn run schema",
-    "pub": "phy descriptor publish"
+    "schema": "cross-env-shell \"shx mkdir -p build/$npm_package_version && bunx ts-schema src/schema.ts build/$npm_package_version\"",
+    "build": "bun run schema",
+    "pub": "bun run build && phy descriptor publish"
   },
   "devDependencies": {
-    "@phystack/cli": "^6.0.0",
     "@phystack/ts-schema": "^4.4.74",
     "@types/node": "^24.6.0",
     "cross-env": "^7.0.3",
