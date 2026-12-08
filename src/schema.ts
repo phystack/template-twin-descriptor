@@ -67,6 +67,15 @@ export interface Schema {
          * @widget color
          */
         color?: string;
+        // A secret setting, such as a password or an API key: add @secret and the
+        // platform stores the value encrypted, delivers it only to the device that
+        // owns the peripheral, and manages it with `phy peripheral secret`.
+        // Only desired properties can be secret.
+        // /**
+        //  * @title API key
+        //  * @secret
+        //  */
+        // apiKey?: string;
     };
     reportedProperties: {
         temperature: number;
