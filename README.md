@@ -10,7 +10,10 @@ CLI (`phy descriptor init`) or usable directly.
 
 - **actions** — commands other apps can invoke on the twin (request-response)
 - **events** — notifications the twin broadcasts to subscribers
-- **desiredProperties** — configuration, editable on the twin's Console page
+- **desiredProperties** — configuration, editable on the twin's Console page.
+  Mark a property with `@secret` to make it a secret setting: the platform stores
+  it encrypted, delivers it only to the device that owns the peripheral, and you
+  manage its value with `phy peripheral secret`
 - **reportedProperties** — current state, reported by the owning app
 
 At build time the TypeScript schema compiles to JSON Schema
