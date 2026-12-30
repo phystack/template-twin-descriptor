@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@phystack/cli": "^6.0.0",
-    "@phystack/ts-schema": "^4.4.74",
+    "@phystack/ts-schema": "^5.1.0",
     "@types/node": "^24.6.0",
     "cross-env": "^7.0.3",
     "shx": "^0.4.0",

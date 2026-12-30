@@ -82,12 +82,12 @@
   resolved "https://registry.yarnpkg.com/@phystack/phy-win32-x64/-/phy-win32-x64-6.2.2.tgz#e77fa6cda463e034e7fc92dbb11a849a05b625b7"
   integrity sha512-Rcj4J3G5gC6W4dU+ocxVbR5wrUY9u9aP2H4tjsBn60tZwgLFjpyiuDfrftZ38u7pS2eoIvlp4il6hz6/bRB+zg==
 
-"@phystack/ts-schema@^4.4.74":
-  version "4.4.74"
-  resolved "https://registry.yarnpkg.com/@phystack/ts-schema/-/ts-schema-4.4.74.tgz#a455b81ef1a83d32bba8d1a0300d522bb7d1cea6"
-  integrity sha512-gNyKsD0zYRhQaqUiio/UQuHxghCGmQUy9fLU0K/h0M+X5YetlVvLeVZARuwM0kNulSR8lz74qt/VWOvYYTC/CA==
+"@phystack/ts-schema@^5.1.0":
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@phystack/ts-schema/-/ts-schema-5.1.0.tgz#502a6680f219a230b98e51820b8ca89f6beba7bf"
+  integrity sha512-EvhjH6hg+9Gr99AptJZ/TUgpWTOpq7Ee0lwlCZc84PWxTTMtbyN/ao3VXIxlOqKZVbbLwXZAA7jO1vY9mJTFAw==
   dependencies:
-    ts-json-schema-generator "^2.3.0"
+    ts-json-schema-generator "^2.10.0"
 
 "@types/json-schema@^7.0.15":
   version "7.0.15"
@@ -490,7 +490,7 @@ to-regex-range@^5.0.1:
   dependencies:
     is-number "^7.0.0"
 
-ts-json-schema-generator@^2.3.0:
+ts-json-schema-generator@^2.10.0:
   version "2.10.0"
   resolved "https://registry.yarnpkg.com/ts-json-schema-generator/-/ts-json-schema-generator-2.10.0.tgz#ac8c73b84592b8e29b4f2e4357d0564b1f49af62"
   integrity sha512-cNa9NTcaY3HYsDGvW7jMs91XF+1UtZLvEx4MrxigXZ4wMBL0YazPWF4rpPnbs5qtCGUc0P5cS3xRW0Lq2l1u1A==
