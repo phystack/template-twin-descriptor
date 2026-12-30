@@ -15,7 +15,7 @@
     "pub": "phy descriptor publish"
   },
   "devDependencies": {
-    "@phystack/cli": "^6.0.0",
+    "@phystack/cli": "^7.3.2",
     "@phystack/ts-schema": "^4.4.74",
     "@types/node": "^24.6.0",
     "cross-env": "^7.0.3",
