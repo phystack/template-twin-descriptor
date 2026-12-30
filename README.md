@@ -1,5 +1,8 @@
 # template-twin-descriptor
 
+[![CI](https://github.com/phystack/template-twin-descriptor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/phystack/template-twin-descriptor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Starter template for Phystack twin descriptors. Used by `@phystack/cli` to scaffold a new twin descriptor project.
 
 ## Overview
